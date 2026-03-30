@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — KLB Studio | Coulisses, Tutoriels, Inspirations</title>
+  <meta name="description" content="Blog KLB Studio : coulisses de tournage, tutoriels photo & vidéo, retours d'expérience et inspirations créatives depuis Lomé, Togo." />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .blog-featured {
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 2px;
+      margin-bottom: 80px;
+    }
+    .blog-featured-main {
+      position: relative; overflow: hidden; cursor: none;
+      background: var(--card); min-height: 480px;
+    }
+    .blog-featured-main img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.6);
+      transition: transform 0.7s var(--trans-slow);
+    }
+    .blog-featured-main:hover img { transform: scale(1.04); }
+    .blog-featured-main-overlay {
+      position: absolute; inset: 0; padding: 48px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, transparent 50%);
+    }
+    .blog-featured-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--brown); padding: 6px 14px; border-radius: 100px;
+      font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--white); width: fit-content;
+      margin-bottom: 16px;
+    }
+    .blog-featured-title {
+      font-family: var(--font-display); font-size: 2.2rem; color: var(--white);
+      line-height: 1.2; margin-bottom: 12px;
+    }
+    .blog-featured-excerpt { font-size: 0.88rem; color: var(--ash-light); line-height: 1.8; margin-bottom: 20px; }
+    .blog-featured-side { display: flex; flex-direction: column; gap: 2px; }
+    .blog-side-card {
+      background: var(--dark); padding: 28px; flex: 1;
+      cursor: none; transition: background 0.3s;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .blog-side-card:hover { background: #181818; }
+    .blog-side-img { width: 100%; aspect-ratio: 16/9; overflow: hidden; background: var(--card); flex-shrink: 0; }
+    .blog-side-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--trans-slow); }
+    .blog-side-card:hover .blog-side-img img { transform: scale(1.06); }
+
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+    .blog-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 0.7rem;
+      font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: none; background: transparent; border: 1px solid var(--border);
+      color: var(--ash); transition: all 0.3s var(--trans);
+    }
+    .blog-tag:hover, .blog-tag.active {
+      background: var(--brown); border-color: var(--brown); color: var(--white);
+    }
+    .blog-main-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; background: var(--border);
+    }
+    @media (max-width: 900px) {
+      .blog-featured { grid-template-columns: 1fr; }
+      .blog-featured-side { flex-direction: row; }
+      .blog-main-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .blog-featured-side { flex-direction: column; }
+      .blog-main-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-loader"><div class="loader-logo"><img src="../images/logo-white.png" alt="KLB Studio" /></div><div class="loader-bar-wrap"><div class="loader-bar"></div></div><p class="loader-text">Loading</p></div>
+<div class="cursor"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="navbar-logo"><img src="../images/logo-white.png" alt="KLB Studio" /></a>
+    <nav class="navbar-nav">
+      <a href="../index.html">Accueil</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="services.html">Services</a>
+      <a href="blog.html" class="active">Blog</a>
+      <a href="about.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="navbar-cta">
+      <button class="navbar-lang">EN</button>
+      <a href="reservation.html" class="btn btn-primary"><span class="fr">Réserver</span><span class="en">Book Now</span></a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu"><nav><a href="../index.html">Accueil</a><a href="galerie.html">Galerie</a><a href="services.html">Services</a><a href="blog.html">Blog</a><a href="about.html">À propos</a><a href="contact.html">Contact</a><a href="reservation.html" style="color:var(--brown-light)">Réserver</a></nav></div>
+
+<!-- Hero -->
+<section style="padding-top:140px;padding-bottom:80px;border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:flex-end;">
+      <div class="reveal">
+        <p class="section-label">— Blog KLB</p>
+        <h1 class="display-lg" style="margin-top:16px;">
+          <span class="fr">Coulisses & <em>Inspirations</em></span>
+          <span class="en">Behind scenes & <em>Inspirations</em></span>
+        </h1>
+      </div>
+      <div class="reveal">
+        <p class="body-lg">
+          <span class="fr">Plongez dans les coulisses des tournages, des tutoriels exclusifs et les réflexions créatives de KLB.</span>
+          <span class="en">Dive into the behind-the-scenes of shoots, exclusive tutorials and KLB's creative reflections.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog Content -->
+<section class="section">
+  <div class="container">
+
+    <!-- Tags / Categories -->
+    <div class="blog-tags reveal">
+      <button class="blog-tag active">
+        <span class="fr">Tous les articles</span><span class="en">All posts</span>
+      </button>
+      <button class="blog-tag">
+        <span class="fr">Coulisses</span><span class="en">Behind the scenes</span>
+      </button>
+      <button class="blog-tag">
+        <span class="fr">Tutoriels</span><span class="en">Tutorials</span>
+      </button>
+      <button class="blog-tag">
+        <span class="fr">Retours d'expérience</span><span class="en">Experience</span>
+      </button>
+      <button class="blog-tag">
+        <span class="fr">Équipement</span><span class="en">Equipment</span>
+      </button>
+      <button class="blog-tag">
+        <span class="fr">Inspiration</span><span class="en">Inspiration</span>
+      </button>
+    </div>
+
+    <!-- Featured Article -->
+    <div class="blog-featured reveal">
+      <div class="blog-featured-main">
+        <img src="../images/portfolio-3.jpg" alt="Article à la une KLB" loading="lazy" />
+        <div class="blog-featured-main-overlay">
+          <div class="blog-featured-badge">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span class="fr">À la une</span><span class="en">Featured</span>
+          </div>
+          <h2 class="blog-featured-title">
+            <span class="fr">Comment je réalise un portrait qui raconte une histoire</span>
+            <span class="en">How I create a portrait that tells a story</span>
+          </h2>
+          <p class="blog-featured-excerpt">
+            <span class="fr">La lumière, l'angle, le moment décisif — je partage ma méthode complète pour créer des portraits authentiques et émotionnellement puissants. Lumière naturelle, direction du modèle, post-production.</span>
+            <span class="en">Light, angle, the decisive moment — I share my complete method for creating authentic and emotionally powerful portraits. Natural light, model direction, post-production.</span>
+          </p>
+          <div style="display:flex;align-items:center;gap:20px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;background:var(--brown);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:0.9rem;">K</div>
+              <span style="font-size:0.8rem;color:var(--ash-light);">Le vidéaste KLB</span>
+            </div>
+            <span style="color:var(--border);font-size:0.8rem;">·</span>
+            <span style="font-size:0.78rem;color:var(--ash);"><span class="fr">15 Mars 2025</span><span class="en">March 15, 2025</span></span>
+            <span style="color:var(--border);font-size:0.8rem;">·</span>
+            <span style="font-size:0.78rem;color:var(--ash);">5 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-featured-side">
+        <div class="blog-side-card">
+          <div class="blog-side-img">
+            <img src="../images/portfolio-1.jpg" alt="Blog KLB — Shooting produit" loading="lazy" />
+          </div>
+          <p class="blog-cat"><span class="fr">Tutoriel</span><span class="en">Tutorial</span></p>
+          <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--white);line-height:1.3;">
+            <span class="fr">5 astuces pour un shooting produit professionnel</span>
+            <span class="en">5 tips for a professional product shoot</span>
+          </h3>
+          <div style="font-size:0.75rem;color:var(--ash);margin-top:auto;padding-top:12px;">
+            <span class="fr">2 Mars 2025</span><span class="en">March 2, 2025</span>
+            <span style="margin:0 8px;color:var(--border);">·</span>7 min
+          </div>
+        </div>
+        <div class="blog-side-card">
+          <div class="blog-side-img">
+            <img src="../images/portfolio-6.jpg" alt="Blog KLB — Extérieur" loading="lazy" />
+          </div>
+          <p class="blog-cat"><span class="fr">Retour d'expérience</span><span class="en">Experience</span></p>
+          <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--white);line-height:1.3;">
+            <span class="fr">Photographier en extérieur : mes leçons</span>
+            <span class="en">Outdoor photography: my lessons</span>
+          </h3>
+          <div style="font-size:0.75rem;color:var(--ash);margin-top:auto;padding-top:12px;">
+            <span class="fr">18 Fév. 2025</span><span class="en">Feb. 18, 2025</span>
+            <span style="margin:0 8px;color:var(--border);">·</span>6 min
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Articles Grid -->
+    <div class="blog-main-grid reveal">
+
+      <div class="blog-card">
+        <div class="blog-img">
+          <img src="../images/portfolio-10.jpg" alt="Blog — Événement soirée" loading="lazy" />
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat"><span class="fr">Coulisses</span><span class="en">Behind the scenes</span></p>
+          <h3 class="blog-title">
+            <span class="fr">Couvrir un événement de nuit : stratégies & astuces</span>
+            <span class="en">Covering a night event: strategies & tips</span>
+          </h3>
+          <p class="blog-excerpt">
+            <span class="fr">ISO élevés, bokeh maîtrisé, flash discret — comment capturer la magie des événements nocturnes sans sacrifier la qualité.</span>
+            <span class="en">High ISO, controlled bokeh, discreet flash — how to capture the magic of night events without sacrificing quality.</span>
+          </p>
+          <div class="blog-meta">
+            <span class="fr">5 Jan. 2025</span><span class="en">Jan. 5, 2025</span>
+            <div class="blog-meta-sep"></div><span>8 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img">
+          <img src="../images/portfolio-11.jpg" alt="Blog — Équipement" loading="lazy" />
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat"><span class="fr">Équipement</span><span class="en">Equipment</span></p>
+          <h3 class="blog-title">
+            <span class="fr">Mon kit photo/vidéo 2025 : ce que j'utilise vraiment</span>
+            <span class="en">My 2025 photo/video kit: what I actually use</span>
+          </h3>
+          <p class="blog-excerpt">
+            <span class="fr">Caméra, objectifs, éclairage, drone — je partage le contenu exact de mon bag pour les tournages professionnels.</span>
+            <span class="en">Camera, lenses, lighting, drone — I share the exact contents of my bag for professional shoots.</span>
+          </p>
+          <div class="blog-meta">
+            <span class="fr">12 Déc. 2024</span><span class="en">Dec. 12, 2024</span>
+            <div class="blog-meta-sep"></div><span>10 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img">
+          <img src="../images/portfolio-4.jpg" alt="Blog — Étalonnage" loading="lazy" />
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat"><span class="fr">Tutoriel</span><span class="en">Tutorial</span></p>
+          <h3 class="blog-title">
+            <span class="fr">Étalonnage couleur : créer un look cinématique en 3 étapes</span>
+            <span class="en">Color grading: create a cinematic look in 3 steps</span>
+          </h3>
+          <p class="blog-excerpt">
+            <span class="fr">De la correction de base au look final, ma méthode pour donner cette touche cinématique à vos photos et vidéos.</span>
+            <span class="en">From basic correction to final look, my method for giving that cinematic touch to your photos and videos.</span>
+          </p>
+          <div class="blog-meta">
+            <span class="fr">28 Nov. 2024</span><span class="en">Nov. 28, 2024</span>
+            <div class="blog-meta-sep"></div><span>12 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img">
+          <img src="../images/portfolio-7.jpg" alt="Blog — Direction artistique" loading="lazy" />
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat"><span class="fr">Inspiration</span><span class="en">Inspiration</span></p>
+          <h3 class="blog-title">
+            <span class="fr">Comment construire une vision artistique cohérente</span>
+            <span class="en">How to build a coherent artistic vision</span>
+          </h3>
+          <p class="blog-excerpt">
+            <span class="fr">Références, moodboards, direction artistique — comment développer un style unique et reconnaissable dans votre travail.</span>
+            <span class="en">References, moodboards, art direction — how to develop a unique and recognizable style in your work.</span>
+          </p>
+          <div class="blog-meta">
+            <span class="fr">14 Nov. 2024</span><span class="en">Nov. 14, 2024</span>
+            <div class="blog-meta-sep"></div><span>7 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img">
+          <img src="../images/portfolio-9.jpg" alt="Blog — Mode" loading="lazy" />
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat"><span class="fr">Coulisses</span><span class="en">Behind the scenes</span></p>
+          <h3 class="blog-title">
+            <span class="fr">Shooting mode en plein air : retour sur une séance intense</span>
+            <span class="en">Outdoor fashion shoot: reflecting on an intense session</span>
+          </h3>
+          <p class="blog-excerpt">
+            <span class="fr">Soleil, vent, modèle, équipe — voici comment cette séance mode de 4 heures s'est transformée en 30 images parfaites.</span>
+            <span class="en">Sun, wind, model, crew — here's how this 4-hour fashion session turned into 30 perfect images.</span>
+          </p>
+          <div class="blog-meta">
+            <span class="fr">2 Nov. 2024</span><span class="en">Nov. 2, 2024</span>
+            <div class="blog-meta-sep"></div><span>9 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-img">
+          <img src="../images/portfolio-2.jpg" alt="Blog — Business" loading="lazy" />
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat"><span class="fr">Retour d'expérience</span><span class="en">Experience</span></p>
+          <h3 class="blog-title">
+            <span class="fr">Se lancer comme vidéaste freelance au Togo : 5 ans de leçons</span>
+            <span class="en">Starting as a freelance filmmaker in Togo: 5 years of lessons</span>
+          </h3>
+          <p class="blog-excerpt">
+            <span class="fr">De mes premiers tournages ratés à mes premiers grands clients, voici ce que j'aurais aimé savoir au départ.</span>
+            <span class="en">From my first failed shoots to my first major clients, here's what I wish I had known from the start.</span>
+          </p>
+          <div class="blog-meta">
+            <span class="fr">20 Oct. 2024</span><span class="en">Oct. 20, 2024</span>
+            <div class="blog-meta-sep"></div><span>15 min</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /blog-main-grid -->
+
+    <!-- Load More -->
+    <div style="text-align:center;margin-top:48px;" class="reveal">
+      <button class="btn btn-outline" style="font-size:0.78rem;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"/></svg>
+        <span class="fr">Charger plus d'articles</span><span class="en">Load more articles</span>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Newsletter banner -->
+<section style="padding:60px 0;background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;" class="reveal">
+      <div>
+        <p class="section-label" style="margin-bottom:12px;">— Newsletter</p>
+        <h2 class="display-sm">
+          <span class="fr">Ne ratez aucune <em>nouveauté</em></span>
+          <span class="en">Never miss a <em>new post</em></span>
+        </h2>
+        <p style="color:var(--ash);font-size:0.9rem;margin-top:12px;line-height:1.8;">
+          <span class="fr">Recevez les derniers articles, tutoriels et coulisses directement dans votre WhatsApp.</span>
+          <span class="en">Get the latest articles, tutorials and behind-the-scenes directly in your WhatsApp.</span>
+        </p>
+      </div>
+      <div>
+        <a href="https://wa.me/22893540908?text=Bonjour%20KLB%20!%20Je%20veux%20recevoir%20vos%20dernières%20publications%20et%20tutoriels%20svp%20." target="_blank" rel="noopener" class="whatsapp-btn" style="font-size:0.9rem;padding:18px 36px;display:inline-flex;">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span class="fr">Rejoindre via WhatsApp</span><span class="en">Join via WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="padding:40px 0 0;border-top:1px solid var(--border);">
+      <p class="footer-copy">© 2025 KLB Studio.</p>
+      <div class="footer-legal">
+        <a href="../index.html">Accueil</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/22893540908" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<script src="../script.js"></script>
+</body>
+</html>

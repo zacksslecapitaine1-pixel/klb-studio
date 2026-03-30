@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réservation — KLB Studio</title>
+  <meta name="description" content="Réservez votre séance avec KLB Studio en quelques étapes simples." />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<div class="page-loader">
+  <div class="loader-logo"><img src="../images/logo-white.png" alt="KLB Studio" /></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <p class="loader-text">Loading</p>
+</div>
+<div class="cursor"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="navbar-logo"><img src="../images/logo-white.png" alt="KLB Studio" /></a>
+    <nav class="navbar-nav">
+      <a href="../index.html">Accueil</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="services.html">Services</a>
+      <a href="blog.html">Blog</a>
+      <a href="about.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="navbar-cta">
+      <button class="navbar-lang">EN</button>
+      <a href="reservation.html" class="btn btn-primary active">Réserver</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <nav>
+    <a href="../index.html">Accueil</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="services.html">Services</a>
+    <a href="blog.html">Blog</a>
+    <a href="about.html">À propos</a>
+    <a href="contact.html">Contact</a>
+    <a href="reservation.html" style="color:var(--brown-light)">Réserver</a>
+  </nav>
+</div>
+
+<!-- Hero -->
+<section style="padding-top:140px;padding-bottom:60px;text-align:center;border-bottom:1px solid var(--border);">
+  <div class="container">
+    <p class="section-label" style="justify-content:center;display:flex;">— Réservation en ligne</p>
+    <h1 class="display-md" style="margin-top:16px;">
+      <span class="fr">Réservez votre <em>séance</em></span>
+      <span class="en">Book your <em>session</em></span>
+    </h1>
+    <p style="color:var(--ash-light);margin-top:16px;max-width:500px;margin-left:auto;margin-right:auto;">
+      <span class="fr">En quelques étapes simples, réservez votre prestation avec KLB. Votre demande sera envoyée directement sur WhatsApp.</span>
+      <span class="en">In a few simple steps, book your service with KLB. Your request will be sent directly on WhatsApp.</span>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:860px;">
+
+    <!-- Steps Indicator -->
+    <div class="reservation-steps reveal">
+      <div class="res-step active">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div class="res-step-circle">1</div>
+          <span class="res-step-label"><span class="fr">Service</span><span class="en">Service</span></span>
+        </div>
+      </div>
+      <div class="res-step-line"></div>
+      <div class="res-step">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div class="res-step-circle">2</div>
+          <span class="res-step-label"><span class="fr">Date & Lieu</span><span class="en">Date & Location</span></span>
+        </div>
+      </div>
+      <div class="res-step-line"></div>
+      <div class="res-step">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div class="res-step-circle">3</div>
+          <span class="res-step-label"><span class="fr">Vos infos</span><span class="en">Your info</span></span>
+        </div>
+      </div>
+      <div class="res-step-line"></div>
+      <div class="res-step">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div class="res-step-circle">4</div>
+          <span class="res-step-label"><span class="fr">Confirmation</span><span class="en">Confirm</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reservation Form -->
+    <form id="reservation-form">
+      <input type="hidden" name="service" value="" />
+
+      <!-- Panel 1: Service -->
+      <div class="res-panel reveal">
+        <h2 class="display-sm" style="margin-bottom:32px;">
+          <span class="fr">Quel service souhaitez-vous ?</span>
+          <span class="en">Which service do you want?</span>
+        </h2>
+        <div class="service-options">
+          <div class="service-option" tabindex="0">
+            <div class="service-option-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            </div>
+            <p class="service-option-name"><span class="fr">Vidéo & Montage</span><span class="en">Video & Editing</span></p>
+            <p class="service-option-price"><span class="fr">À partir de 30 000 FCFA</span><span class="en">From 30,000 FCFA</span></p>
+          </div>
+          <div class="service-option" tabindex="0">
+            <div class="service-option-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <p class="service-option-name">Photographie</p>
+            <p class="service-option-price"><span class="fr">À partir de 10 000 FCFA</span><span class="en">From 10,000 FCFA</span></p>
+          </div>
+          <div class="service-option" tabindex="0">
+            <div class="service-option-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <p class="service-option-name"><span class="fr">Événementiel</span><span class="en">Events</span></p>
+            <p class="service-option-price"><span class="fr">À partir de 150 000 FCFA</span><span class="en">From 150,000 FCFA</span></p>
+          </div>
+          <div class="service-option" tabindex="0">
+            <div class="service-option-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <p class="service-option-name"><span class="fr">Mariage</span><span class="en">Wedding</span></p>
+            <p class="service-option-price"><span class="fr">À partir de 150 000 FCFA</span><span class="en">From 150,000 FCFA</span></p>
+          </div>
+          <div class="service-option" tabindex="0">
+            <div class="service-option-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
+            </div>
+            <p class="service-option-name">Corporate</p>
+            <p class="service-option-price"><span class="fr">À partir de 180 000 FCFA</span><span class="en">From 180,000 FCFA</span></p>
+          </div>
+          <div class="service-option" tabindex="0">
+            <div class="service-option-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </div>
+            <p class="service-option-name"><span class="fr">Contenu Digital</span><span class="en">Digital Content</span></p>
+            <p class="service-option-price"><span class="fr">Sur devis</span><span class="en">On quote</span></p>
+          </div>
+        </div>
+        <div style="margin-top:40px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-primary res-next">
+            <span class="fr">Continuer</span><span class="en">Continue</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 2: Date & Lieu -->
+      <div class="res-panel" style="display:none;">
+        <h2 class="display-sm" style="margin-bottom:32px;">
+          <span class="fr">Date & Lieu</span><span class="en">Date & Location</span>
+        </h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label"><span class="fr">Date souhaitée</span><span class="en">Desired date</span></label>
+            <input type="date" name="date" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label"><span class="fr">Heure</span><span class="en">Time</span></label>
+            <input type="time" name="time" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><span class="fr">Lieu / Adresse</span><span class="en">Location / Address</span></label>
+          <input type="text" name="location" class="form-input" placeholder="Lomé, Quartier, ..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label"><span class="fr">Budget estimé</span><span class="en">Estimated budget</span></label>
+          <select name="budget" class="form-select">
+            <option value=""><span class="fr">Sélectionner</span><span class="en">Select</span></option>
+            <option>10 000 - 50 000 FCFA</option>
+            <option>50 000 - 100 000 FCFA</option>
+            <option>100 000 - 180 000 FCFA</option>
+            <option>180 000 FCFA +</option>
+            <option><span class="fr">À discuter</span><span class="en">To discuss</span></option>
+          </select>
+        </div>
+        <div style="margin-top:40px;display:flex;justify-content:space-between;">
+          <button type="button" class="btn btn-outline res-prev">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span class="fr">Retour</span><span class="en">Back</span>
+          </button>
+          <button type="button" class="btn btn-primary res-next">
+            <span class="fr">Continuer</span><span class="en">Continue</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 3: Infos -->
+      <div class="res-panel" style="display:none;">
+        <h2 class="display-sm" style="margin-bottom:32px;">
+          <span class="fr">Vos informations</span><span class="en">Your information</span>
+        </h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label"><span class="fr">Prénom & Nom</span><span class="en">Full name</span></label>
+            <input type="text" name="name" class="form-input" placeholder="Votre nom complet" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label"><span class="fr">Téléphone / WhatsApp</span><span class="en">Phone / WhatsApp</span></label>
+            <input type="tel" name="phone" class="form-input" placeholder="+228 ..." required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-input" placeholder="votre@email.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label"><span class="fr">Détails / Notes</span><span class="en">Details / Notes</span></label>
+          <textarea name="notes" class="form-textarea" placeholder="Décrivez votre projet, vos attentes, toute information utile..."></textarea>
+        </div>
+        <div style="margin-top:40px;display:flex;justify-content:space-between;">
+          <button type="button" class="btn btn-outline res-prev">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span class="fr">Retour</span><span class="en">Back</span>
+          </button>
+          <button type="button" class="btn btn-primary res-next">
+            <span class="fr">Vérifier</span><span class="en">Review</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 4: Confirmation -->
+      <div class="res-panel" style="display:none;">
+        <div style="text-align:center;padding:40px 0;">
+          <div style="width:80px;height:80px;border-radius:50%;background:var(--brown-glow);border:2px solid var(--brown);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--brown-light)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 class="display-sm" style="margin-bottom:16px;">
+            <span class="fr">Tout est prêt !</span><span class="en">All set!</span>
+          </h2>
+          <p style="color:var(--ash-light);max-width:500px;margin:0 auto 36px;">
+            <span class="fr">Cliquez sur "Confirmer via WhatsApp" pour envoyer votre demande directement à KLB. Il vous répondra dans les plus brefs délais.</span>
+            <span class="en">Click "Confirm via WhatsApp" to send your request directly to KLB. He will respond as soon as possible.</span>
+          </p>
+          <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline res-prev">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              <span class="fr">Modifier</span><span class="en">Edit</span>
+            </button>
+            <button type="submit" class="whatsapp-btn" style="font-size:0.85rem;padding:16px 36px;">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <span class="fr">Confirmer via WhatsApp</span><span class="en">Confirm via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <p class="footer-copy">© 2025 KLB Studio.</p>
+      <a href="../index.html" style="color:var(--ash);font-size:0.8rem;">← <span class="fr">Retour à l'accueil</span><span class="en">Back to home</span></a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/22893540908" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="../script.js"></script>
+</body>
+</html>

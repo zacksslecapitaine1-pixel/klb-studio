@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — KLB Studio | Vidéo, Photo, Événementiel, Lomé</title>
+  <meta name="description" content="Services KLB Studio : vidéo cinématique, photographie professionnelle, événementiel, drone, contenu digital et retouches. Lomé, Togo." />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .service-detail {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center; padding: 100px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .service-detail:nth-child(even) .service-detail-visual { order: -1; }
+    .service-detail-visual { position: relative; }
+    .service-detail-visual img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover;
+      border-radius: 4px; filter: grayscale(10%);
+      transition: transform 0.8s var(--trans-slow), filter 0.5s;
+    }
+    .service-detail-visual:hover img { transform: scale(1.02); filter: grayscale(0%); }
+    .service-detail-visual::before {
+      content: ''; position: absolute; top: -12px; left: -12px;
+      width: 60px; height: 60px;
+      border-top: 2px solid var(--brown); border-left: 2px solid var(--brown);
+      pointer-events: none;
+    }
+    .service-detail-content .section-label { margin-bottom: 12px; }
+    .service-detail-content h2 { margin-bottom: 20px; }
+    .service-detail-content p { color: var(--ash-light); line-height: 1.9; font-size: 0.95rem; margin-bottom: 24px; }
+    .service-detail-list { margin: 28px 0; display: flex; flex-direction: column; gap: 14px; }
+    .service-detail-list li {
+      display: flex; align-items: flex-start; gap: 14px;
+      font-size: 0.88rem; color: var(--ash-light);
+    }
+    .service-detail-list li::before {
+      content: ''; flex-shrink: 0; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--brown); margin-top: 8px;
+    }
+    .service-price-tag {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 12px 20px; background: var(--dark);
+      border: 1px solid rgba(139,94,60,0.3); border-radius: 6px;
+      font-family: var(--font-display); font-size: 1.4rem; color: var(--white);
+      margin-bottom: 28px;
+    }
+    .service-price-tag span { font-size: 0.7rem; font-family: var(--font-ui); color: var(--ash); letter-spacing: 0.1em; }
+    @media (max-width: 900px) {
+      .service-detail { grid-template-columns: 1fr; gap: 40px; padding: 60px 0; }
+      .service-detail:nth-child(even) .service-detail-visual { order: unset; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-loader"><div class="loader-logo"><img src="../images/logo-white.png" alt="KLB Studio" /></div><div class="loader-bar-wrap"><div class="loader-bar"></div></div><p class="loader-text">Loading</p></div>
+<div class="cursor"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="navbar-logo"><img src="../images/logo-white.png" alt="KLB Studio" /></a>
+    <nav class="navbar-nav">
+      <a href="../index.html">Accueil</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="blog.html">Blog</a>
+      <a href="about.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="navbar-cta">
+      <button class="navbar-lang">EN</button>
+      <a href="reservation.html" class="btn btn-primary"><span class="fr">Réserver</span><span class="en">Book Now</span></a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu"><nav><a href="../index.html">Accueil</a><a href="galerie.html">Galerie</a><a href="services.html">Services</a><a href="blog.html">Blog</a><a href="about.html">À propos</a><a href="contact.html">Contact</a><a href="reservation.html" style="color:var(--brown-light)">Réserver</a></nav></div>
+
+<!-- Hero -->
+<section style="padding-top:140px;padding-bottom:60px;border-bottom:1px solid var(--border);">
+  <div class="container">
+    <p class="section-label reveal">— <span class="fr">Ce que nous proposons</span><span class="en">What we offer</span></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:flex-end;margin-top:16px;" class="reveal">
+      <h1 class="display-lg">
+        <span class="fr">Nos <em>services</em></span>
+        <span class="en">Our <em>services</em></span>
+      </h1>
+      <p class="body-lg">
+        <span class="fr">Six expertises complémentaires pour couvrir tous vos besoins visuels, de la captation à la post-production.</span>
+        <span class="en">Six complementary expertises to cover all your visual needs, from capture to post-production.</span>
+      </p>
+    </div>
+
+    <!-- Quick nav -->
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:48px;" class="reveal">
+      <a href="#video" class="btn btn-outline" style="font-size:0.7rem;padding:10px 20px;">
+        <span class="fr">Vidéo</span><span class="en">Video</span>
+      </a>
+      <a href="#photo" class="btn btn-outline" style="font-size:0.7rem;padding:10px 20px;">Photo</a>
+      <a href="#events" class="btn btn-outline" style="font-size:0.7rem;padding:10px 20px;">
+        <span class="fr">Événementiel</span><span class="en">Events</span>
+      </a>
+      <a href="#digital" class="btn btn-outline" style="font-size:0.7rem;padding:10px 20px;">Digital</a>
+      <a href="#drone" class="btn btn-outline" style="font-size:0.7rem;padding:10px 20px;">Drone</a>
+      <a href="#retouches" class="btn btn-outline" style="font-size:0.7rem;padding:10px 20px;">
+        <span class="fr">Retouches</span><span class="en">Retouching</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Services Detail -->
+<section class="section">
+  <div class="container">
+
+    <!-- 01 — Vidéo -->
+    <div class="service-detail" id="video">
+      <div class="service-detail-visual reveal-left">
+        <img src="../images/portfolio-10.jpg" alt="Tournage vidéo KLB" loading="lazy" />
+      </div>
+      <div class="service-detail-content reveal-right">
+        <p class="section-label">01 — <span class="fr">Vidéo & Montage</span><span class="en">Video & Editing</span></p>
+        <h2 class="display-sm">
+          <span class="fr">Vidéo <em>cinématique</em> de A à Z</span>
+          <span class="en"><em>Cinematic</em> video from A to Z</span>
+        </h2>
+        <p>
+          <span class="fr">Du concept à la livraison finale, KLB assure une production vidéo complète avec une esthétique cinématographique. Chaque plan est composé avec intention, chaque coupe est rythmée avec précision.</span>
+          <span class="en">From concept to final delivery, KLB delivers complete video production with a cinematic aesthetic. Every shot is composed with intention, every cut is precisely timed.</span>
+        </p>
+        <div class="service-price-tag">
+          <span class="fr">À partir de 30 000 FCFA</span>
+          <span class="en">From 30,000 FCFA</span>
+          <span class="fr">— Discutable</span><span class="en">— Negotiable</span>
+        </div>
+        <ul class="service-detail-list">
+          <li><span class="fr">Clips musicaux (tournage complet, direction artistique, étalonnage)</span><span class="en">Music videos (full shoot, art direction, color grading)</span></li>
+          <li><span class="fr">Courts-métrages & documentaires</span><span class="en">Short films & documentaries</span></li>
+          <li><span class="fr">Vidéos de mariage cinématiques</span><span class="en">Cinematic wedding videos</span></li>
+          <li><span class="fr">Vidéo d'entreprise & institutional</span><span class="en">Corporate & institutional video</span></li>
+          <li><span class="fr">Montage, étalonnage couleur, sound design</span><span class="en">Editing, color grading, sound design</span></li>
+          <li><span class="fr">Livraison en HD, 4K ou format réseaux</span><span class="en">Delivery in HD, 4K or social format</span></li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="reservation.html" class="btn btn-primary">
+            <span class="fr">Réserver ce service</span><span class="en">Book this service</span>
+          </a>
+          <a href="contact.html" class="btn btn-outline">
+            <span class="fr">Demander un devis</span><span class="en">Request a quote</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 — Photo -->
+    <div class="service-detail" id="photo">
+      <div class="service-detail-content reveal-left">
+        <p class="section-label">02 — Photographie</p>
+        <h2 class="display-sm">
+          <span class="fr">Photos qui <em>parlent</em></span>
+          <span class="en">Photos that <em>speak</em></span>
+        </h2>
+        <p>
+          <span class="fr">La photographie de KLB se distingue par sa maîtrise de la lumière naturelle et artificielle, sa composition soignée et sa capacité à capturer l'instant décisif avec authenticité.</span>
+          <span class="en">KLB's photography stands out for its mastery of natural and artificial light, careful composition and ability to capture the decisive moment authentically.</span>
+        </p>
+        <div class="service-price-tag">
+          <span class="fr">À partir de 10 000 FCFA</span>
+          <span class="en">From 10,000 FCFA</span>
+          <span class="fr">— Discutable</span><span class="en">— Negotiable</span>
+        </div>
+        <ul class="service-detail-list">
+          <li><span class="fr">Portraits professionnels & artistiques</span><span class="en">Professional & artistic portraits</span></li>
+          <li><span class="fr">Shooting mode & beauté</span><span class="en">Fashion & beauty shoots</span></li>
+          <li><span class="fr">Photographie de mariage & cérémonie</span><span class="en">Wedding & ceremony photography</span></li>
+          <li><span class="fr">Shooting produit haute définition</span><span class="en">High definition product photography</span></li>
+          <li><span class="fr">Photos événementielles (conférences, galas)</span><span class="en">Event photography (conferences, galas)</span></li>
+          <li><span class="fr">Retouches professionnelles incluses</span><span class="en">Professional retouching included</span></li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="reservation.html" class="btn btn-primary">
+            <span class="fr">Réserver ce service</span><span class="en">Book this service</span>
+          </a>
+          <a href="galerie.html" class="btn btn-outline">
+            <span class="fr">Voir le portfolio</span><span class="en">See portfolio</span>
+          </a>
+        </div>
+      </div>
+      <div class="service-detail-visual reveal-right">
+        <img src="../images/portfolio-3.jpg" alt="Portrait KLB Studio" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- 03 — Événementiel -->
+    <div class="service-detail" id="events">
+      <div class="service-detail-visual reveal-left">
+        <img src="../images/portfolio-5.jpg" alt="Événement KLB Studio" loading="lazy" />
+      </div>
+      <div class="service-detail-content reveal-right">
+        <p class="section-label">03 — <span class="fr">Événementiel</span><span class="en">Events</span></p>
+        <h2 class="display-sm">
+          <span class="fr">Chaque événement, <em>immortalisé</em></span>
+          <span class="en">Every event, <em>immortalized</em></span>
+        </h2>
+        <p>
+          <span class="fr">KLB assure une couverture complète et discrète de vos événements. Son regard artistique transforme chaque moment en souvenir visuel précieux, capturant l'atmosphère, les émotions et les détails qui font la magie de l'événement.</span>
+          <span class="en">KLB provides complete and discreet coverage of your events. His artistic eye transforms each moment into a precious visual memory, capturing the atmosphere, emotions and details that make the event magical.</span>
+        </p>
+        <div class="service-price-tag">
+          <span class="fr">À partir de 150 000 FCFA</span>
+          <span class="en">From 150,000 FCFA</span>
+          <span class="fr">— Discutable</span><span class="en">— Negotiable</span>
+        </div>
+        <ul class="service-detail-list">
+          <li><span class="fr">Mariages & cérémonies traditionnelles</span><span class="en">Weddings & traditional ceremonies</span></li>
+          <li><span class="fr">Fêtes d'anniversaire & événements privés</span><span class="en">Birthday parties & private events</span></li>
+          <li><span class="fr">Conférences, séminaires, lancements de produits</span><span class="en">Conferences, seminars, product launches</span></li>
+          <li><span class="fr">Événements de nuit & soirées</span><span class="en">Night events & parties</span></li>
+          <li><span class="fr">Reportage photo & vidéo combinés</span><span class="en">Combined photo & video coverage</span></li>
+          <li><span class="fr">Film souvenir livré sous 72h</span><span class="en">Memory film delivered within 72h</span></li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="reservation.html" class="btn btn-primary">
+            <span class="fr">Réserver ce service</span><span class="en">Book this service</span>
+          </a>
+          <a href="contact.html" class="btn btn-outline">
+            <span class="fr">Demander un devis</span><span class="en">Request a quote</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 — Digital -->
+    <div class="service-detail" id="digital">
+      <div class="service-detail-content reveal-left">
+        <p class="section-label">04 — <span class="fr">Contenu Digital</span><span class="en">Digital Content</span></p>
+        <h2 class="display-sm">
+          <span class="fr">Présence en ligne <em>percutante</em></span>
+          <span class="en"><em>Impactful</em> online presence</span>
+        </h2>
+        <p>
+          <span class="fr">Dans un monde hyper-connecté, votre contenu digital est votre vitrine. KLB crée des contenus optimisés pour Instagram, TikTok, YouTube et vos campagnes publicitaires — visuellement forts, algorithmiquement efficaces.</span>
+          <span class="en">In a hyper-connected world, your digital content is your showcase. KLB creates content optimized for Instagram, TikTok, YouTube and your ad campaigns — visually strong, algorithmically effective.</span>
+        </p>
+        <div class="service-price-tag">
+          <span class="fr">Sur devis personnalisé</span>
+          <span class="en">Custom quote</span>
+          <span class="fr">— Discutable</span><span class="en">— Negotiable</span>
+        </div>
+        <ul class="service-detail-list">
+          <li><span class="fr">Reels Instagram & TikToks engageants</span><span class="en">Engaging Instagram Reels & TikToks</span></li>
+          <li><span class="fr">Stories & highlights professionnels</span><span class="en">Professional Stories & highlights</span></li>
+          <li><span class="fr">Campagnes publicitaires vidéo & photo</span><span class="en">Video & photo advertising campaigns</span></li>
+          <li><span class="fr">Contenu régulier pour feed Instagram</span><span class="en">Regular content for Instagram feed</span></li>
+          <li><span class="fr">Identité visuelle & charte graphique</span><span class="en">Visual identity & graphic charter</span></li>
+          <li><span class="fr">Stratégie de contenu sur mesure</span><span class="en">Custom content strategy</span></li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">
+            <span class="fr">Discuter du projet</span><span class="en">Discuss the project</span>
+          </a>
+        </div>
+      </div>
+      <div class="service-detail-visual reveal-right">
+        <img src="../images/portfolio-7.jpg" alt="Contenu digital KLB" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- 05 — Drone -->
+    <div class="service-detail" id="drone">
+      <div class="service-detail-visual reveal-left">
+        <img src="../images/portfolio-9.jpg" alt="Drone KLB Studio" loading="lazy" />
+      </div>
+      <div class="service-detail-content reveal-right">
+        <p class="section-label">05 — Drone</p>
+        <h2 class="display-sm">
+          <span class="fr">Vues aériennes <em>spectaculaires</em></span>
+          <span class="en"><em>Spectacular</em> aerial views</span>
+        </h2>
+        <p>
+          <span class="fr">Avec les prises de vues drone, KLB offre une dimension supplémentaire à vos productions. Des survols majestueux qui révèlent des perspectives uniques sur vos événements, lieux et projets.</span>
+          <span class="en">With drone shots, KLB adds an extra dimension to your productions. Majestic flyovers that reveal unique perspectives on your events, locations and projects.</span>
+        </p>
+        <div class="service-price-tag">
+          <span class="fr">À partir de 50 000 FCFA</span>
+          <span class="en">From 50,000 FCFA</span>
+          <span class="fr">— Discutable</span><span class="en">— Negotiable</span>
+        </div>
+        <ul class="service-detail-list">
+          <li><span class="fr">Vidéos aériennes 4K haute définition</span><span class="en">4K high definition aerial videos</span></li>
+          <li><span class="fr">Photos panoramiques & grands angles</span><span class="en">Panoramic & wide angle photos</span></li>
+          <li><span class="fr">Survol d'événements & mariages</span><span class="en">Event & wedding flyover</span></li>
+          <li><span class="fr">Plans de coupe pour films & clips</span><span class="en">Cutaway shots for films & music videos</span></li>
+          <li><span class="fr">Cartographie & immobilier</span><span class="en">Mapping & real estate</span></li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="reservation.html" class="btn btn-primary">
+            <span class="fr">Réserver ce service</span><span class="en">Book this service</span>
+          </a>
+          <a href="contact.html" class="btn btn-outline">
+            <span class="fr">Demander un devis</span><span class="en">Request a quote</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 — Retouches -->
+    <div class="service-detail" id="retouches" style="border-bottom:none;">
+      <div class="service-detail-content reveal-left">
+        <p class="section-label">06 — <span class="fr">Retouches Pro</span><span class="en">Pro Retouching</span></p>
+        <h2 class="display-sm">
+          <span class="fr">Post-production <em>experte</em></span>
+          <span class="en"><em>Expert</em> post-production</span>
+        </h2>
+        <p>
+          <span class="fr">La magie ne s'arrête pas au tournage. KLB maîtrise les outils de post-production les plus avancés pour sublimer vos images : étalonnage cinématique, retouche beauté naturelle, effets visuels et restauration.</span>
+          <span class="en">The magic doesn't stop at the shoot. KLB masters the most advanced post-production tools to enhance your images: cinematic color grading, natural beauty retouching, visual effects and restoration.</span>
+        </p>
+        <div class="service-price-tag">
+          <span class="fr">À partir de 2 500 FCFA/photo</span>
+          <span class="en">From 2,500 FCFA/photo</span>
+          <span class="fr">— Discutable</span><span class="en">— Negotiable</span>
+        </div>
+        <ul class="service-detail-list">
+          <li><span class="fr">Étalonnage couleur cinématique</span><span class="en">Cinematic color grading</span></li>
+          <li><span class="fr">Retouche beauté naturelle (sans excès)</span><span class="en">Natural beauty retouching (no overdoing)</span></li>
+          <li><span class="fr">Effets visuels & compositing</span><span class="en">Visual effects & compositing</span></li>
+          <li><span class="fr">Restauration de vieilles photos</span><span class="en">Old photo restoration</span></li>
+          <li><span class="fr">Suppression d'éléments indésirables</span><span class="en">Removal of unwanted elements</span></li>
+          <li><span class="fr">Livraison en 24h possible</span><span class="en">24h delivery possible</span></li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">
+            <span class="fr">Envoyer vos photos</span><span class="en">Send your photos</span>
+          </a>
+        </div>
+      </div>
+      <div class="service-detail-visual reveal-right">
+        <img src="../images/portfolio-4.jpg" alt="Retouches KLB Studio" loading="lazy" />
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ quick -->
+<section class="section-sm" style="background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px;" class="reveal">
+      <p class="section-label" style="justify-content:center;display:flex;">— FAQ</p>
+      <h2 class="display-sm" style="margin-top:16px;">
+        <span class="fr">Questions <em>fréquentes</em></span>
+        <span class="en">Frequently <em>asked</em> questions</span>
+      </h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto;" class="reveal">
+      <div style="padding:28px;background:var(--card);border-radius:8px;border:1px solid var(--border);">
+        <p style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:10px;"><span class="fr">Comment se passe une réservation ?</span><span class="en">How does booking work?</span></p>
+        <p style="font-size:0.82rem;color:var(--ash);line-height:1.8;"><span class="fr">Remplissez le formulaire de réservation ou envoyez un WhatsApp. KLB vous répond sous 2h pour confirmer la date et discuter des détails.</span><span class="en">Fill out the booking form or send a WhatsApp. KLB replies within 2h to confirm the date and discuss details.</span></p>
+      </div>
+      <div style="padding:28px;background:var(--card);border-radius:8px;border:1px solid var(--border);">
+        <p style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:10px;"><span class="fr">Quand recevrai-je mes fichiers ?</span><span class="en">When will I receive my files?</span></p>
+        <p style="font-size:0.82rem;color:var(--ash);line-height:1.8;"><span class="fr">Délai standard : 48-72h après la séance. Pour les urgences, livraison en 24h possible (supplément appliqué).</span><span class="en">Standard turnaround: 48-72h after the session. For urgent needs, 24h delivery possible (surcharge applies).</span></p>
+      </div>
+      <div style="padding:28px;background:var(--card);border-radius:8px;border:1px solid var(--border);">
+        <p style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:10px;"><span class="fr">Vous déplacez-vous en dehors de Lomé ?</span><span class="en">Do you travel outside Lomé?</span></p>
+        <p style="font-size:0.82rem;color:var(--ash);line-height:1.8;"><span class="fr">Oui, KLB peut se déplacer dans tout le Togo et les pays voisins. Des frais de déplacement peuvent s'appliquer selon la distance.</span><span class="en">Yes, KLB can travel throughout Togo and neighboring countries. Travel fees may apply depending on distance.</span></p>
+      </div>
+      <div style="padding:28px;background:var(--card);border-radius:8px;border:1px solid var(--border);">
+        <p style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:10px;"><span class="fr">Les tarifs sont-ils négociables ?</span><span class="en">Are prices negotiable?</span></p>
+        <p style="font-size:0.82rem;color:var(--ash);line-height:1.8;"><span class="fr">Tous les tarifs sont discutables selon le type de projet, le budget disponible et la durée. Contactez KLB pour un devis personnalisé.</span><span class="en">All prices are negotiable based on project type, available budget and duration. Contact KLB for a personalized quote.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg-text" aria-hidden="true">KLB</div>
+  <div class="container"><div class="cta-inner reveal">
+    <p class="section-label" style="justify-content:center;display:flex;margin-bottom:20px;"><span class="fr">— Commençons</span><span class="en">— Let's start</span></p>
+    <h2 class="display-md"><span class="fr">Quel est votre <em>projet</em> ?</span><span class="en">What's your <em>project</em>?</span></h2>
+    <p><span class="fr">Discutons ensemble pour trouver la prestation qui correspond à votre vision.</span><span class="en">Let's discuss to find the service that matches your vision.</span></p>
+    <div class="cta-actions">
+      <a href="reservation.html" class="btn btn-primary" style="padding:18px 48px;">
+        <span class="fr">Réserver maintenant</span><span class="en">Book now</span>
+      </a>
+      <a href="https://wa.me/22893540908" target="_blank" rel="noopener" class="whatsapp-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div></div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="padding:40px 0 0;border-top:1px solid var(--border);">
+      <p class="footer-copy">© 2025 KLB Studio.</p>
+      <div class="footer-legal">
+        <a href="../index.html">Accueil</a>
+        <a href="contact.html">Contact</a>
+        <a href="reservation.html"><span class="fr">Réserver</span><span class="en">Book</span></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/22893540908" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<script src="../script.js"></script>
+</body>
+</html>
